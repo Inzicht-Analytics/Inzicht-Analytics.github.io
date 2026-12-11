@@ -1,891 +1,817 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Belinda Kennedy — Technical Business Analyst &amp; Product Owner</title>
-<meta name="description" content="Belinda Kennedy — Technical Business Analyst & Product Owner. Systems thinking, requirements engineering, and delivery leadership across fintech, CRM, and CX domains.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #1D1F21;
-    --copper: #B87533;
-    --persimmon: #E25A2A;
-    --gold: #D4AF37;
-    --sand: #F2E6C9;
-    --ivory: #FFF6E6;
-    --rule: rgba(29,31,33,0.14);
-    --max: 1120px;
-  }
 
-  * { box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    margin: 0;
-    background: var(--ivory);
-    color: var(--ink);
-    font-family: 'Sora', sans-serif;
-    font-weight: 400;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  h1, h2, h3, .display {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 600;
-    line-height: 1.15;
-    margin: 0;
-    letter-spacing: -0.01em;
-  }
-
-  a { color: inherit; }
-
-  .wrap {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 32px;
-  }
-
-  .eyebrow {
-    font-family: 'Sora', sans-serif;
-    font-variant: small-caps;
-    letter-spacing: 0.14em;
-    font-weight: 600;
-    font-size: 0.82rem;
-    color: var(--copper);
-  }
-
-  .rule {
-    border: none;
-    border-top: 1px solid var(--rule);
-    margin: 0 0 28px 0;
-  }
-
-  section { padding: 96px 0; }
-
-  /* ---------- Skip link ---------- */
-  .skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-    background: var(--ink);
-    color: var(--ivory);
-    padding: 12px 20px;
-    z-index: 100;
-  }
-  .skip-link:focus { left: 16px; top: 16px; }
-
-  /* ---------- Nav ---------- */
-  header.site-nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: rgba(255,246,230,0.92);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--rule);
-  }
-  .nav-inner {
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 18px 32px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-  .wordmark {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    letter-spacing: -0.01em;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--ink);
-  }
-  .wordmark svg { display: block; }
-  nav.links {
-    display: flex;
-    gap: 28px;
-    font-size: 0.92rem;
-  }
-  nav.links a {
-    text-decoration: none;
-    color: var(--ink);
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-    transition: border-color 0.15s ease;
-  }
-  nav.links a:hover, nav.links a:focus-visible { border-color: var(--persimmon); }
-
-  /* ---------- Hero ---------- */
-  .hero {
-    padding: 88px 0 72px 0;
-  }
-  .hero-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .hero h1 {
-    font-size: clamp(2.4rem, 4.6vw, 3.6rem);
-    margin: 14px 0 22px 0;
-  }
-  .hero p.lede {
-    font-size: 1.15rem;
-    max-width: 46ch;
-    color: rgba(29,31,33,0.82);
-    margin: 0 0 30px 0;
-  }
-  .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 13px 22px;
-    border-radius: 2px;
-    font-size: 0.95rem;
-    font-weight: 600;
-    text-decoration: none;
-    border: 1px solid transparent;
-    cursor: pointer;
-  }
-  .btn-primary { background: var(--persimmon); color: var(--ivory); }
-  .btn-primary:hover, .btn-primary:focus-visible { background: #cb4d20; }
-  .btn-ghost { border-color: var(--ink); color: var(--ink); background: transparent; }
-  .btn-ghost:hover, .btn-ghost:focus-visible { background: var(--ink); color: var(--ivory); }
-
-  .locus {
-    font-size: 0.92rem;
-    color: rgba(29,31,33,0.68);
-    margin-top: 28px;
-  }
-
-  /* Orbital hero mark */
-  .orbit-wrap { display: flex; justify-content: center; align-items: center; }
-  .orbit-wrap svg { width: 100%; max-width: 380px; height: auto; }
-
-  /* ---------- Sections shared ---------- */
-  .section-head { margin-bottom: 44px; }
-  .section-head h2 {
-    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-    margin-top: 10px;
-  }
-
-  /* ---------- About ---------- */
-  .about { background: var(--sand); }
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
-    align-items: start;
-  }
-  .about p { margin: 0 0 18px 0; max-width: 58ch; }
-  .about-facts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 28px;
-  }
-  .fact dt {
-    font-variant: small-caps;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    font-size: 0.8rem;
-    color: var(--copper);
-    margin-bottom: 4px;
-  }
-  .fact dd { margin: 0; font-size: 0.98rem; }
-
-  /* ---------- Case studies ---------- */
-  .cases { display: flex; flex-direction: column; gap: 0; }
-  .case {
-    display: grid;
-    grid-template-columns: 200px 1fr;
-    gap: 40px;
-    padding: 40px 0;
-    border-top: 1px solid var(--rule);
-  }
-  .case:last-child { border-bottom: 1px solid var(--rule); }
-  .case-meta { }
-  .case-meta .org {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 600;
-    font-size: 1.05rem;
-    margin-bottom: 6px;
-  }
-  .case-meta .dates { color: rgba(29,31,33,0.6); font-size: 0.88rem; }
-  .case-meta .role { font-size: 0.9rem; margin-top: 10px; color: var(--persimmon); font-weight: 600; }
-  .case-body h3 { font-size: 1.2rem; margin-bottom: 12px; }
-  .case-body p { margin: 0 0 14px 0; max-width: 68ch; }
-  .case-body ul { margin: 0 0 14px 0; padding-left: 20px; max-width: 68ch; }
-  .case-body li { margin: 0 0 6px 0; }
-  .case-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
-  .tag {
-    font-size: 0.78rem;
-    border: 1px solid var(--rule);
-    padding: 5px 10px;
-    border-radius: 2px;
-    color: rgba(29,31,33,0.72);
-  }
-  .highlight {
-    margin-top: 16px;
-    padding: 14px 18px;
-    background: var(--sand);
-    border-left: 3px solid var(--gold);
-    font-size: 0.94rem;
-  }
-  .case-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
-  .btn-sm { padding: 10px 16px; font-size: 0.86rem; }
-  .btn:focus-visible { outline: 2px solid var(--persimmon); outline-offset: 3px; }
-
-  /* ---------- Specialization spotlight ---------- */
-  .spotlight { background: var(--ink); color: var(--ivory); }
-  .spotlight .eyebrow { color: var(--gold); }
-  .spotlight-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 48px;
-    align-items: center;
-  }
-  .spotlight p { color: rgba(255,246,230,0.82); max-width: 54ch; }
-  .spotlight ul { padding-left: 0; list-style: none; margin: 22px 0 0 0; }
-  .spotlight li {
-    padding: 12px 0;
-    border-top: 1px solid rgba(255,246,230,0.16);
-    font-size: 0.96rem;
-    display: flex;
-    gap: 12px;
-  }
-  .spotlight li:last-child { border-bottom: 1px solid rgba(255,246,230,0.16); }
-  .spotlight li .dot {
-    width: 6px; height: 6px; border-radius: 50%;
-    background: var(--persimmon);
-    margin-top: 9px;
-    flex-shrink: 0;
-  }
-
-  /* ---------- Skills ---------- */
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 28px;
-  }
-  .skill-badge {
-    text-align: center;
-    padding: 26px 14px;
-    border: 1px solid var(--rule);
-  }
-  .skill-badge .ring {
-    width: 52px; height: 52px;
-    margin: 0 auto 14px auto;
-    border-radius: 50%;
-    border: 1.5px solid var(--copper);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .skill-badge h3 { font-size: 0.98rem; margin-bottom: 6px; }
-  .skill-badge p { font-size: 0.84rem; color: rgba(29,31,33,0.65); margin: 0; }
-
-  /* ---------- Learning / certifications ---------- */
-  .learning { background: var(--sand); }
-  .cert-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 40px; }
-  .cert-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 10px 0;
-    border-top: 1px solid var(--rule);
-    font-size: 0.92rem;
-  }
-  .cert-row .name { font-weight: 500; }
-  .cert-row .year { color: rgba(29,31,33,0.55); white-space: nowrap; }
-
-  /* ---------- AI Assistant ---------- */
-  .assistant { }
-  .assistant-shell {
-    border: 1px solid var(--rule);
-    background: var(--ivory);
-  }
-  .assistant-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 18px 22px;
-    background: var(--ink);
-    color: var(--ivory);
-  }
-  .assistant-header .ring {
-    width: 30px; height: 30px; border-radius: 50%;
-    border: 1.5px solid var(--gold);
-    display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0;
-  }
-  .assistant-header h3 { font-size: 0.98rem; color: var(--ivory); }
-  .assistant-header p { margin: 2px 0 0 0; font-size: 0.8rem; color: rgba(255,246,230,0.7); }
-  #chat-log {
-    height: 300px;
-    overflow-y: auto;
-    padding: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-  .msg { max-width: 78%; padding: 11px 15px; font-size: 0.92rem; border-radius: 3px; }
-  .msg.bot { background: var(--sand); align-self: flex-start; }
-  .msg.user { background: var(--persimmon); color: var(--ivory); align-self: flex-end; }
-  .suggestions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 0 22px 16px 22px;
-  }
-  .chip {
-    font-size: 0.8rem;
-    padding: 7px 12px;
-    border: 1px solid var(--rule);
-    background: transparent;
-    cursor: pointer;
-    border-radius: 2px;
-    font-family: 'Sora', sans-serif;
-  }
-  .chip:hover, .chip:focus-visible { border-color: var(--persimmon); color: var(--persimmon); }
-  .chat-input-row {
-    display: flex;
-    border-top: 1px solid var(--rule);
-  }
-  #chat-input {
-    flex: 1;
-    border: none;
-    background: transparent;
-    padding: 16px 22px;
-    font-family: 'Sora', sans-serif;
-    font-size: 0.94rem;
-    color: var(--ink);
-  }
-  #chat-input:focus { outline: none; }
-  #chat-send {
-    border: none;
-    background: transparent;
-    color: var(--persimmon);
-    font-weight: 600;
-    padding: 0 24px;
-    cursor: pointer;
-    font-family: 'Sora', sans-serif;
-  }
-  .assistant-note {
-    font-size: 0.82rem;
-    color: rgba(29,31,33,0.55);
-    margin-top: 14px;
-  }
-
-  /* ---------- Contact / footer ---------- */
-  footer.contact { background: var(--ink); color: var(--ivory); }
-  .contact-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 40px;
-    align-items: end;
-  }
-  footer.contact h2 { color: var(--ivory); font-size: clamp(1.8rem, 3.4vw, 2.6rem); }
-  footer.contact p.lede { color: rgba(255,246,230,0.75); max-width: 44ch; margin-top: 16px; }
-  .contact-links { display: flex; flex-direction: column; gap: 14px; }
-  .contact-links a {
-    text-decoration: none;
-    color: var(--ivory);
-    font-size: 1.02rem;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border-bottom: 1px solid rgba(255,246,230,0.2);
-    padding-bottom: 10px;
-  }
-  .contact-links a:hover, .contact-links a:focus-visible { color: var(--gold); }
-  .foot-bottom {
-    margin-top: 64px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255,246,230,0.16);
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.82rem;
-    color: rgba(255,246,230,0.55);
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-  /* ---------- Motion (reduced) ---------- */
-  @media (prefers-reduced-motion: reduce) {
-    html { scroll-behavior: auto; }
-    * { animation: none !important; transition: none !important; }
-  }
-
-  .spin-slow { animation: spin 40s linear infinite; transform-origin: center; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 860px) {
-    .hero-grid, .about-grid, .spotlight-grid, .contact-grid { grid-template-columns: 1fr; }
-    .orbit-wrap { order: -1; }
-    .case { grid-template-columns: 1fr; gap: 12px; }
-    .skills-grid { grid-template-columns: repeat(2, 1fr); }
-    .cert-list { grid-template-columns: 1fr; }
-    nav.links { display: none; }
-    section { padding: 64px 0; }
-  }
-</style>
+<!DOCTYPE html><html lang="en" class="scroll-smooth scroll-pt-24"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inzicht Analytics — Independent Product &amp; AI App Studio</title>
+  <meta name="description" content="Belinda Kennedy, Inzicht Analytics: senior technical product ownership plus AI-accelerated engineering. Turn complex workflows and AI prototypes into tested, production-ready apps in 4 weeks.">
+  <meta property="og:title" content="Inzicht Analytics — Independent Product &amp; AI App Studio">
+  <meta property="og:description" content="Turn complex workflows and AI prototypes into production-ready apps in 4 weeks.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://inzicht-analytics.github.io/">
+  <meta name="theme-color" content="#FAF9F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-DEFAULT focus:bg-light-secondary focus:text-light-on-secondary focus:px-gutter-md focus:py-2">Skip to content</a>
+  <div class="min-h-screen flex flex-col">
+    <!-- 1. Minimal Top Bar -->
+    <header class="md:sticky md:top-0 z-40 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur">
+      <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="#" class="font-headline text-title-md text-light-on-surface tracking-tight">
+            inzicht analytics
+          </a>
+          <span role="status" class="inline-flex items-center gap-gutter-sm rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-1">
+            <span class="w-1.5 h-1.5 rounded-full bg-light-primary" aria-hidden="true"></span>
+            <span class="font-mono text-mono-xs">2 pilot slots open</span>
+          </span>
+        </div>
+        <nav aria-label="Primary navigation" class="flex items-center gap-gutter-lg">
+          <div class="hidden md:flex items-center gap-gutter-md lg:gap-gutter-lg">
+            <a href="#how-it-works" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">How It Works</a>
+            <a href="#proof" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Proof</a>
+            <a href="#sprint" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">4-Week Sprint</a>
+            <a href="#engagements" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Engagements</a>
+            <a href="#about" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a>
+          </div>
+          <button type="button" data-open-booking="scope-call" class="inline-flex items-center justify-center rounded-DEFAULT bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant px-gutter-md py-2 transition-colors duration-state-change ease-state-change hover:border-light-secondary hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary">
+            <span class="font-label text-label-md">Book a 20-min call</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main id="main" class="flex-1">
+      <!-- 2. Catchy, Straight-Talking Hero -->
+      <section class="measure-editorial mx-auto px-page-margin pt-section pb-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <p class="font-mono text-mono-sm text-light-primary uppercase tracking-wider">
+            INDEPENDENT PRODUCT &amp; AI APP STUDIO · REMOTE WORLDWIDE
+          </p>
+          <h1 class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+            Turn complex workflows and AI prototypes into production-ready apps in 4 weeks.
+          </h1>
+          <p class="font-body text-body-lg text-light-on-surface-variant text-pretty max-w-prose">
+            Most AI builds stall before launch because nobody defined the business rules, data boundaries, or edge cases. I combine senior Technical Product Ownership with AI-accelerated engineering to ship software real users can trust.
+          </p>
+          <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
+            <button type="button" data-open-booking="scope-call" class="inline-flex items-center justify-center rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-3 transition-colors duration-state-change ease-state-change hover:bg-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2">
+              <span class="font-label text-label-md">Book a 20-minute scope call</span>
+            </button>
+            <a href="#proof" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-on-surface hover:text-light-primary transition-colors duration-state-change py-2">
+              <span>See real builds</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <p class="font-body text-body-sm text-light-outline pt-gutter-sm">
+            Trusted across WealthTech, enterprise platforms for Visa, HSBC &amp; Coutts, and live field pilots.
+          </p>
+        </div>
+      </section>
+      <!-- 3. "What You Actually Get" — 3 Plain-English Safeguards -->
+      <section id="how-it-works" class="measure-editorial mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+              What You Actually Get
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              No buzzwords. Here is what protects your business under the hood:
+            </p>
+          </div>
+          <div class="flex flex-col gap-gutter-md">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+              <div class="sm:col-span-3">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface w-28 sm:w-full aspect-square">
+                  <img src="assets/img/privacy-locks.webp" width="800" height="800" loading="lazy" alt="Editorial illustration of locked archive drawers with a single forest-teal key" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary">Data Privacy Locks (RLS)</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty">
+                  <strong class="font-semibold">“Every user only sees what belongs to them.”</strong>
+                  <span class="text-light-on-surface-variant"> Built into the database so sensitive records stay separated by design.</span>
+                </p>
+              </div>
+            </article>
 
-<a href="#main" class="skip-link">Skip to content</a>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+              <div class="sm:col-span-3">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface w-28 sm:w-full aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAHDDfG_AW_knpRMhi3aGUsWj2_G-OUH0YCiCqZRl26-qFV50kN-F6O0rmcy6zLxUgX2pb2tJWp56Cgaio8UIGVnPm8JKyDIA5MW3uhVN4XPgQ6O8No16chYfPq2ITJDwywzkYmvlRbPENI6to8fX45nq2q0UOiu9cKWkiyd-5ESjTKVcG3sca0MmKhl1YypOLuRdiYKGgfAdPrtB5G3viU6oKqaaw6YuQqZ3t0fpGiw0pg7crJIi4QKg" loading="lazy" decoding="async" alt="Editorial illustration of a precision safety net beneath verified software blocks" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary">900+ Automated Checks</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty">
+                  <strong class="font-semibold">“A safety net that catches bugs before launch.”</strong>
+                  <span class="text-light-on-surface-variant"> Every update runs hundreds of automatic checks so fixing one thing never breaks another.</span>
+                </p>
+              </div>
+            </article>
 
-<header class="site-nav">
-  <div class="nav-inner">
-    <a href="#top" class="wordmark">
-      <svg width="26" height="26" viewBox="0 0 26 26" fill="none" aria-hidden="true">
-        <circle cx="13" cy="13" r="12" stroke="#1D1F21" stroke-width="1.4"/>
-        <path d="M13 1 A12 12 0 0 1 13 25 Z" fill="#E25A2A"/>
-        <path d="M13 1 A12 12 0 0 0 1 13 L13 13 Z" fill="#D4AF37"/>
-      </svg>
-      Inzicht Analytics
-    </a>
-    <nav class="links" aria-label="Primary">
-      <a href="#about">About</a>
-      <a href="#work">Work</a>
-      <a href="#specialisation">IAM</a>
-      <a href="#skills">Skills</a>
-      <a href="#assistant">Ask Belinda</a>
-      <a href="#contact">Contact</a>
-    </nav>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg grid grid-cols-1 sm:grid-cols-12 gap-gutter-lg items-center">
+              <div class="sm:col-span-3">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface w-28 sm:w-full aspect-square">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBo8_kB8HrhjjzB3-brTck66dQm4BOKqTotKvU536MtlF-Gk_Nn5PVeoRyxue0-fwQJkN0Eq3y_oWlCFdgFZdmAwNBZV6bvHPmFsogGjDF3GMQ98cxAI-FJhATUldFqo2qQPWqFkkdxafjxhu4zeHhx8JZi2XM2BiSMc7S6MlN2GqJEFFOSXiEuslOeqh9iM3w7y5sj-Owshff95J2hu4WUBBPJf4RCeTbqWgY_SWLgXugV3gmrbFfx" loading="lazy" decoding="async" alt="Editorial illustration of a helper robot passing a workflow sheet to a human with an approval stamp" class="w-full h-full object-cover">
+                </div>
+              </div>
+              <div class="sm:col-span-9 flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-primary">Human-in-the-Loop Rules</span>
+                <p class="font-body text-body-md text-light-on-surface text-pretty">
+                  <strong class="font-semibold">“AI speeds up the work; people keep control.”</strong>
+                  <span class="text-light-on-surface-variant"> Rules and approvals stay clear and auditable—nothing ships blindly.</span>
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 4. Why This Beats Agencies & Quick AI Demos -->
+      <section class="measure-wide mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="measure-editorial">
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Why This Beats Agencies &amp; Quick AI Demos
+            </h2>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="font-mono text-mono-xs text-light-outline uppercase tracking-wider">Option A</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">Traditional Agency</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Slow, expensive, and heavy on paperwork before you see anything real.
+              </p>
+            </article>
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <span class="font-mono text-mono-xs text-light-outline uppercase tracking-wider">Option B</span>
+              <h3 class="font-headline text-title-md text-light-on-surface">Quick AI Demo</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Fast to look at, easy to break, and risky once real data enters.
+              </p>
+            </article>
+            <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-lg flex flex-col gap-gutter-sm h-full">
+              <header class="flex items-center justify-between gap-gutter-sm">
+                <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">4-Week Studio</span>
+                <span class="inline-flex items-center rounded-full bg-light-primary-container text-light-on-primary-container px-2.5 py-0.5 font-mono text-mono-xs">Built to ship</span>
+              </header>
+              <h3 class="font-headline text-title-md text-light-on-surface">Inzicht Analytics</h3>
+              <p class="font-body text-body-md text-light-on-surface text-pretty">
+                Fast 4-week build, real business rules from day one, tested before launch.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 5. Real Builds in Production (2x2 Grid) -->
+      <section id="proof" class="measure-wide mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="measure-editorial flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Real Builds in Production
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Software running in the field, built with clear business rules and verifiable test coverage.
+            </p>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Build 1: Feno -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAucQKH-c2OxTOzVU1qaOtuno_LRFdZ64g8T_5vWy6wpv0MiL9g3icLeeknbGMGzbepuny3LXerg0fp5DJ20cunmImoux0ud6huZPSJDzBIQrtQ3Nh6uO_--rlOHbINx4DOHF6LNpI05nPXTGR36WKX4BPesWyOiqM6nvRo-JNATeqolgbcku1pZeZrkJ5XYFh9ppqJAftslsl_wXEikRHX87xdp2E7wSPG5iUR8pBqMBD3Hw" loading="lazy" decoding="async" alt="Editorial illustration of an orchard grower logging harvest data on a tablet with a forecast line to an export ship" class="w-full aspect-[4/3] object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">AgriTech · Offline Field Pilot</span>
+                    <h3 class="font-headline text-title-md text-light-on-surface">Feno — Live Fruit &amp; Harvest Pilot</h3>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Growers log orchard blocks offline in English or Afrikaans; exporters see harvest forecasts weeks early.
+                  </p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-mono text-mono-xs text-light-outline tabular-nums">122 PRs · 900+ tests · 33 DB rule suites · Same-day pilot fixes</span>
+              
+                <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs pt-gutter-sm">
+                  <a href="https://github.com/Inzicht-Analytics/feno-showcase" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">Product case study <span aria-hidden="true">→</span></a>
+                  <a href="https://github.com/Inzicht-Analytics/feno-design" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">Design system <span aria-hidden="true">→</span></a>
+                </div>
+              </footer>
+            </article>
+            <!-- Build 2: DevPilot -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA16gJkcPoOxMey5zkxO_ISl_UAIJjv-TXZO172zKFk6H40jOoP4Db0hykD98lFQFyJQpiI6qx4tvnMy2VkweQXeLaB52H1nkeLzGzWMPsHxH2E1lozKKpGzmBy-hM3gIcEFoAj855V2U101pQ0ELjzMEYCx_s8OYEZnk0X47UXKVo2mMPG1eGLciT6Eyx4Qh_ZA77peVnPKnDgQjiVfNEJS1Py6ykydOv3uXyB5GA_hHatBtuBMQ3r" loading="lazy" decoding="async" alt="Editorial illustration of an AI helper handing a blueprint across a counter to a human reviewer behind a policy gate" class="w-full aspect-[4/3] object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">AI Governance · Policy Gates</span>
+                    <h3 class="font-headline text-title-md text-light-on-surface">DevPilot — Supervised AI Agent Control Room</h3>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    An AI build workflow with strict guardrails—planning first, automated checks in the middle, and human approval before anything moves forward.
+                  </p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-mono text-mono-xs text-light-outline">React + Vite · Neon Postgres · Strict Policy Gates</span>
+              
+                <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs pt-gutter-sm">
+                  <a href="https://github.com/Inzicht-Analytics/devpilot" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">View on GitHub <span aria-hidden="true">→</span></a>
+                </div>
+              </footer>
+            </article>
+            <!-- Build 3: My Career Journey -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrCUt0YYFkN-Ojen9vqSfT2Z7qB8roMt_MLlVSbocere3lbavx24ai9Ws2PQIIPF8P0XLLtUox2ZYkLWYaVG0irwGSggGTmYltfPZ3eGWdFgD747bgI-59bYa5rjMLFpdjkwaV-VIf0J7LrEQ8UHexkJ6qNFlE3F7Dyr1DZjSDE83TOn1YZ8Jz53953FVh_cABlEr2xpa_CRuCr9RBOjbi-BZ30m9mecubLVGhx-B01Ute8ImD5P" loading="lazy" decoding="async" alt="Editorial illustration of a magnifying glass inspecting neatly stacked role cards with a clear fit checkmark" class="w-full aspect-[4/3] object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Explainable Matching · Multi-User</span>
+                    <h3 class="font-headline text-title-md text-light-on-surface">My Career Journey — Explainable Job &amp; Fit Tracker</h3>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Pulls roles from official boards, explains why a role fits, and flags missing details openly instead of guessing.
+                  </p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-mono text-mono-xs text-light-outline">React + TypeScript · Supabase · Row-Level Security</span>
+              
+                <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs pt-gutter-sm">
+                  <a href="https://github.com/Inzicht-Analytics/career-journey" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">View on GitHub <span aria-hidden="true">→</span></a>
+                </div>
+              </footer>
+            </article>
+            <!-- Build 4: Commission & Rule Engine -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="overflow-hidden rounded-DEFAULT border border-light-outline-variant bg-light-surface">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDp_Nw9zjpeY7xNaF9CscnEJBND9JSFNMx2M_wvjaPiM-qoTo8hyXWeWQ3m45_ku6K5Q1PVfLx0JNJq2-qkOAwnnF0tggnXeHFo17_ZezzWtNP4lVfGP91cJVIBTd6N5tKNb3_2Jt93xFAlcibanfp9bALSoMyDic6dPC1iKVzdzPbPu0Jb4IrxIFnA60ccTknZXV_vw92ZlN02B-ULhLCUMSASvTlMrdIutxRFObcHhyawRw" loading="lazy" decoding="async" alt="Editorial illustration of a mechanical balance scale and dual-panel rule ledger with a teal toggle lever" class="w-full aspect-[4/3] object-cover">
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">FinOps · Rule Validation</span>
+                    <h3 class="font-headline text-title-md text-light-on-surface">Commission &amp; Rule Engine — Clickable Business Logic</h3>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                    Lets non-technical teams test complex commission and approval rules visually while keeping every rule transparent.
+                  </p>
+                </div>
+              </div>
+              <footer class="pt-gutter-sm border-t border-light-outline-variant">
+                <span class="font-mono text-mono-xs text-light-outline">FinOps / Rule Validation · Dual-View Prototype</span>
+              
+                <div class="flex flex-wrap gap-x-gutter-lg gap-y-gutter-xs pt-gutter-sm">
+                  <a href="prototypes/commission-policy-rules.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">Try the policy rules prototype <span aria-hidden="true">→</span></a>
+                  <a href="prototypes/classes-types.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-light-primary hover:underline underline-offset-4">Classes &amp; types prototype <span aria-hidden="true">→</span></a>
+                </div>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </section>
+      <!-- 6. The 4-Week Rhythm -->
+      <section id="sprint" class="measure-editorial mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-sm">
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+              The 4-Week Rhythm
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              Four focused weeks with a concrete Friday checkpoint—you never wait a month to see progress.
+            </p>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant">
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline">
+              <div class="md:col-span-2">
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">Week 1</span>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md font-medium text-light-on-surface">Map the real workflow &amp; rules</p>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono text-mono-xs text-light-on-surface">Friday:</span> Click through an interactive prototype.
+                </p>
+              </div>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline">
+              <div class="md:col-span-2">
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">Week 2</span>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md font-medium text-light-on-surface">Build logins, data &amp; privacy rules</p>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono text-mono-xs text-light-on-surface">Friday:</span> Test real data flow safely.
+                </p>
+              </div>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline">
+              <div class="md:col-span-2">
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">Week 3</span>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md font-medium text-light-on-surface">Handle edge cases &amp; run full test suite</p>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono text-mono-xs text-light-on-surface">Friday:</span> Review the near-finished pilot.
+                </p>
+              </div>
+            </div>
+            <div class="p-gutter-lg grid grid-cols-1 md:grid-cols-12 gap-gutter-sm items-baseline">
+              <div class="md:col-span-2">
+                <span class="font-mono text-mono-sm text-light-primary tabular-nums">Week 4</span>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-md font-medium text-light-on-surface">Go live, track usage &amp; hand over</p>
+              </div>
+              <div class="md:col-span-5">
+                <p class="font-body text-body-sm text-light-on-surface-variant">
+                  <span class="font-mono text-mono-xs text-light-on-surface">Friday:</span> Launch your pilot with 100% code and IP ownership.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- 7. Clear Engagement Options -->
+      <section id="engagements" class="measure-wide mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+                Clear Engagement Options
+              </h2>
+              <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Clear scope, fixed fee, and 100% code &amp; IP ownership from day one.
+              </p>
+            </div>
+            <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-1 self-start md:self-auto" role="group" aria-label="Select currency">
+              <button type="button" id="btn-usd" aria-pressed="true" class="rounded-full px-gutter-md py-1.5 font-mono text-mono-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
+                USD ($)
+              </button>
+              <button type="button" id="btn-zar" aria-pressed="false" class="rounded-full px-gutter-md py-1.5 font-mono text-mono-xs text-light-on-surface-variant hover:text-light-on-surface border border-transparent transition-colors duration-state-change">
+                ZAR (R)
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Option 1 -->
+            <article class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex flex-col gap-gutter-xs">
+                  <span class="font-mono text-mono-xs text-light-outline uppercase tracking-wider">Option 1 · 1 Week</span>
+                  <h3 class="font-headline text-headline-md text-light-on-surface">Interactive Rule Prototype</h3>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  Validate your workflow and align stakeholders before committing to a full build.
+                </p>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>2 discovery sessions</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Rule &amp; data map</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Clickable prototype</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Clear build plan</span>
+                  </li>
+                </ul>
+              </div>
+              <footer>
+                <button type="button" data-open-booking="prototype" class="w-full inline-flex items-center justify-center rounded-DEFAULT bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface px-gutter-md py-3 font-label text-label-md hover:border-light-secondary hover:bg-light-surface-container-low transition-colors duration-state-change">
+                  Scope a 1-week prototype
+                </button>
+              </footer>
+            </article>
+            <!-- Option 2 -->
+            <article class="bg-light-surface-container-lowest border-2 border-light-primary rounded-lg p-gutter-xl flex flex-col justify-between gap-gutter-lg h-full">
+              <div class="flex flex-col gap-gutter-md">
+                <header class="flex items-start justify-between gap-gutter-sm">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Option 2 · 4 Weeks</span>
+                    <h3 class="font-headline text-headline-md text-light-on-surface">4-Week Zero-to-Pilot Build</h3>
+                  </div>
+                  <span class="inline-flex items-center rounded-full bg-light-primary-container text-light-on-primary-container px-3 py-0.5 font-mono text-mono-xs uppercase tracking-wider shrink-0">
+                    MOST CHOSEN
+                  </span>
+                </header>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                  A working, tested web app ready for pilot users in 28 days.
+                </p>
+                <ul class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant font-body text-body-sm text-light-on-surface">
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Everything in Option 1</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Full-stack web app</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Database with privacy locks</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Up to 3 user roles</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Automated tests</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>Live setup &amp; monitoring</span>
+                  </li>
+                  <li class="flex items-start gap-gutter-sm">
+                    <span class="font-mono text-mono-xs text-light-primary pt-0.5" aria-hidden="true">✓</span>
+                    <span>100% ownership</span>
+                  </li>
+                </ul>
+              </div>
+              <footer class="flex flex-col gap-gutter-sm">
+                <button type="button" data-open-booking="pilot-build" class="w-full inline-flex items-center justify-center rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-md py-3 font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+                  Start a 4-week pilot build
+                </button>
+                <button type="button" id="open-sow-btn" class="text-center font-body text-body-sm text-light-on-surface-variant underline underline-offset-4 hover:text-light-primary transition-colors duration-state-change py-1">
+                  View sample Statement of Work
+                </button>
+              </footer>
+            </article>
+          </div>
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+            <p class="font-body text-body-sm text-light-on-surface-variant">
+              <span class="font-mono text-mono-xs text-light-on-surface uppercase tracking-wider mr-2">Optional Post-Launch Care:</span>
+              <span id="price-care" class="font-semibold text-light-on-surface tabular-nums">$1,500/mo</span>
+              <span>for ongoing tweaks and support—pause or cancel anytime.</span>
+            </p>
+            <button type="button" data-open-booking="care" class="font-label text-label-md text-light-primary hover:underline self-start sm:self-auto shrink-0">
+              Ask about care →
+            </button>
+          </div>
+        </div>
+      </section>
+      <!-- 8. About Belinda (carried over from the previous portfolio) -->
+      <section id="about" class="measure-wide mx-auto px-page-margin py-section border-b border-light-outline-variant">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="measure-editorial flex flex-col gap-gutter-sm">
+            <p class="font-mono text-mono-sm text-light-primary uppercase tracking-wider">Who you'll work with</p>
+            <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+              Belinda Kennedy, Technical Product Owner &amp; builder
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+              I've spent my career at the join between business need and technical delivery: drawing the real rules out of subject experts, turning them into architectures a dev team can build against, and running the testing and UAT that proves it works. Inzicht Analytics is where I bring that straight to your team, and where I build products of my own, starting with Feno.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-start">
+            <ol class="md:col-span-7 bg-light-surface-container-lowest border border-light-outline-variant rounded-lg divide-y divide-light-outline-variant" aria-label="Experience">
+              <li class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-light-on-surface">SecuritEase</h3>
+                  <span class="font-mono text-mono-xs text-light-outline tabular-nums">May 2025 – present</span>
+                </div>
+                <p class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Lead Technical Business Analyst</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Private wealth platforms for wealth managers in South Africa and New Zealand. I turn client requirements into architectures the engineers build against, own API, functional and UAT testing, built the Gherkin scenario repository that now drives test automation, and chair a weekly BA forum.</p>
+              </li>
+              <li class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-light-on-surface">Ten Lifestyle Group</h3>
+                  <span class="font-mono text-mono-xs text-light-outline tabular-nums">Jul 2022 – Apr 2025</span>
+                </div>
+                <p class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Technical Business Analyst</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Ground-up rebuild of a global concierge CRM used by Visa, HSBC, Coutts and other banking partners: requirements, data modelling, end-to-end QA and UAT, and backlog ownership alongside the .NET team. Named Employee of the Year in the technical space, 2024.</p>
+              </li>
+              <li class="p-gutter-lg flex flex-col gap-gutter-xs">
+                <div class="flex flex-wrap items-baseline justify-between gap-gutter-sm">
+                  <h3 class="font-headline text-title-md text-light-on-surface">DataNoble</h3>
+                  <span class="font-mono text-mono-xs text-light-outline tabular-nums">Mar 2021 – Jun 2022</span>
+                </div>
+                <p class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Senior Researcher &amp; Technical Consultant, UX/CX</p>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">Data modelling and Design Thinking workshops that surfaced operational bottlenecks for Altron Group and major South African internet and IoT suppliers, with KPIs set alongside C-level executives.</p>
+              </li>
+            </ol>
+
+            <div class="md:col-span-5 flex flex-col gap-gutter-md">
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-primary">Specialisation · Identity &amp; Access</span>
+                <p class="font-body text-body-sm text-light-on-surface-variant text-pretty">I design who can see and do what: RBAC frameworks in Azure AD (Entra ID), least-privilege permission specs, and database row-level security. Lead IAM specialist on a startup app from concept to launch, and banking-grade IAM controls at Ten.</p>
+              </div>
+              <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+                <span class="font-mono text-mono-sm text-light-primary">Toolkit</span>
+                <ul class="flex flex-wrap gap-gutter-xs font-mono text-mono-xs text-light-on-surface-variant" aria-label="Toolkit">
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Requirements &amp; rules</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">API &amp; UAT testing</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">SQL / PostgreSQL</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Supabase &amp; RLS</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">React + TypeScript</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Claude workflows</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Jira &amp; Confluence</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Figma &amp; Miro</li>
+                  <li class="border border-light-outline-variant rounded-full px-3 py-1">Entra ID / RBAC</li>
+                </ul>
+                <p class="font-body text-body-sm text-light-outline">English &amp; Afrikaans · Agile / Scrum</p>
+              </div>
+              <details class="group bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-lg">
+                <summary class="cursor-pointer list-none flex items-center justify-between font-mono text-mono-sm text-light-primary">
+                  <span>Recent training</span><span aria-hidden="true" class="transition-transform group-open:rotate-45">+</span>
+                </summary>
+                <ul class="mt-gutter-md flex flex-col divide-y divide-light-outline-variant font-body text-body-sm text-light-on-surface-variant">
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Frontend Engineering, Scrimba</span><span class="font-mono text-mono-xs text-light-outline">in progress</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>AI Essentials and Workflows, Google</span><span class="font-mono text-mono-xs text-light-outline">2026</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>AI Competency, Mindstone</span><span class="font-mono text-mono-xs text-light-outline">2025</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Business Analysis Foundations (IIBA endorsed)</span><span class="font-mono text-mono-xs text-light-outline">2023–24</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Salesforce Career Course, Salesforce Ben</span><span class="font-mono text-mono-xs text-light-outline">2023</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>API Technical Writing: JSON &amp; XML</span><span class="font-mono text-mono-xs text-light-outline">2023</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>The Complete SQL Bootcamp, Udemy</span><span class="font-mono text-mono-xs text-light-outline">2022</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Product-led Certification, Pendo.io</span><span class="font-mono text-mono-xs text-light-outline">2022</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Design Thinking for Innovation, UVA</span><span class="font-mono text-mono-xs text-light-outline">2022</span></li>
+                  <li class="py-1.5 flex justify-between gap-gutter-sm"><span>Qlik Sense, Analytics Development</span><span class="font-mono text-mono-xs text-light-outline">2021</span></li>
+                </ul>
+              </details>
+            </div>
+          </div>
+
+          <!-- Ask Belinda: scripted, fact-grounded assistant (no live model, no API key) -->
+          <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg overflow-hidden" id="ask">
+            <div class="px-gutter-lg py-gutter-md border-b border-light-outline-variant flex flex-col gap-1">
+              <span class="font-mono text-mono-sm text-light-primary">Ask about my background</span>
+              <p class="font-body text-body-sm text-light-outline">Answers come from a fixed set of facts about my work. It doesn't call a live AI model, so it won't guess or make things up.</p>
+            </div>
+            <div id="chat-log" class="h-64 overflow-y-auto p-gutter-lg flex flex-col gap-gutter-sm" aria-live="polite"></div>
+            <div class="flex flex-wrap gap-gutter-xs px-gutter-lg pb-gutter-md">
+              <button class="chip rounded-full border border-light-outline-variant px-3 py-1 font-mono text-mono-xs text-light-on-surface-variant hover:border-light-primary hover:text-light-primary" type="button" data-q="What has Belinda built with AI?">Built with AI?</button>
+              <button class="chip rounded-full border border-light-outline-variant px-3 py-1 font-mono text-mono-xs text-light-on-surface-variant hover:border-light-primary hover:text-light-primary" type="button" data-q="How does an engagement work?">How do engagements work?</button>
+              <button class="chip rounded-full border border-light-outline-variant px-3 py-1 font-mono text-mono-xs text-light-on-surface-variant hover:border-light-primary hover:text-light-primary" type="button" data-q="What is her IAM experience?">IAM experience?</button>
+              <button class="chip rounded-full border border-light-outline-variant px-3 py-1 font-mono text-mono-xs text-light-on-surface-variant hover:border-light-primary hover:text-light-primary" type="button" data-q="What industries has she worked in?">Which industries?</button>
+              <button class="chip rounded-full border border-light-outline-variant px-3 py-1 font-mono text-mono-xs text-light-on-surface-variant hover:border-light-primary hover:text-light-primary" type="button" data-q="Is she available for remote work?">Availability?</button>
+            </div>
+            <form id="chat-form" class="flex border-t border-light-outline-variant">
+              <label for="chat-input" class="sr-only">Your question</label>
+              <input id="chat-input" type="text" autocomplete="off" placeholder="Ask about a role, Feno, IAM, or engagements…" class="flex-1 border-0 bg-transparent px-gutter-lg py-gutter-md font-body text-body-sm focus:ring-2 focus:ring-inset focus:ring-light-primary">
+              <button type="submit" class="px-gutter-lg font-label text-label-md text-light-primary hover:bg-light-surface-container-low">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+      <!-- 9. Warm, Low-Pressure Closing CTA -->
+      <section class="measure-editorial mx-auto px-page-margin py-section">
+        <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-gutter-xl flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg text-light-on-surface text-balance">
+            Have a critical workflow, product spec, or AI prototype that needs to ship?
+          </h2>
+          <p class="font-body text-body-md text-light-on-surface-variant text-pretty">
+            Let&#39;s spend 20 minutes looking at it together. No hard sell—just a straight answer on whether a 4-week pilot makes sense.
+          </p>
+          <div class="pt-gutter-xs">
+            <button type="button" data-open-booking="scope-call" class="inline-flex items-center justify-center rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-3 font-label text-label-md hover:bg-light-primary transition-colors duration-state-change">
+              Book a 20-minute scope call
+            </button>
+          </div>
+          <div class="pt-gutter-md border-t border-light-outline-variant flex flex-wrap items-center gap-gutter-lg font-body text-body-sm text-light-on-surface-variant">
+            <a href="https://github.com/Inzicht-Analytics" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary underline underline-offset-4">GitHub (Inzicht-Analytics)</a>
+            <a href="https://www.linkedin.com/in/belinda-kennedy-analyst/" target="_blank" rel="noopener noreferrer" class="hover:text-light-primary underline underline-offset-4">LinkedIn</a>
+            <a href="mailto:belinda.innovate@gmail.com" class="hover:text-light-primary underline underline-offset-4">Email Belinda</a>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t border-light-outline-variant py-gutter-lg px-page-margin">
+      <div class="measure-wide mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-sm font-mono text-mono-xs text-light-outline">
+        <span>inzicht analytics · belinda kennedy</span>
+        <span>western cape, south africa · working remotely</span>
+      </div>
+    </footer>
   </div>
-</header>
-
-<main id="main">
-
-  <!-- ===================== HERO ===================== -->
-  <section class="hero" id="top">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Technical Business Analyst · Product Owner</p>
-        <h1>Belinda Kennedy</h1>
-        <p class="lede">I turn ambiguous business problems into working systems — requirements, architecture, testing, delivery. Fintech, CRM, and CX platforms so far; genuinely domain-agnostic by design.</p>
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-primary">See the work</a>
-          <a href="#assistant" class="btn btn-ghost">Ask about my experience</a>
+  <!-- Booking / Scope Modal -->
+  <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/40 p-page-margin" role="dialog" aria-modal="true" aria-labelledby="booking-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-lg w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">20-Minute Scope Call</span>
+          <h3 id="booking-title" class="font-headline text-headline-md text-light-on-surface mt-1">Tell me what you&#39;re looking to build</h3>
         </div>
-        <p class="locus">Based in Western Cape, South Africa — working with clients remotely, globally</p>
+        <button type="button" id="close-booking" class="font-mono text-mono-sm text-light-outline hover:text-light-on-surface px-2 py-1" aria-label="Close modal">✕</button>
       </div>
-      <div class="orbit-wrap">
-        <svg viewBox="0 0 400 400" fill="none" aria-hidden="true">
-          <circle cx="200" cy="200" r="150" stroke="#B87533" stroke-width="1"/>
-          <circle cx="200" cy="200" r="110" stroke="#1D1F21" stroke-width="1" opacity="0.35"/>
-          <circle cx="200" cy="200" r="70" stroke="#D4AF37" stroke-width="1"/>
-          <g class="spin-slow">
-            <circle cx="200" cy="50" r="5" fill="#E25A2A"/>
-            <circle cx="200" cy="350" r="3" fill="#1D1F21"/>
-            <circle cx="50" cy="200" r="3" fill="#B87533"/>
-            <circle cx="350" cy="200" r="4" fill="#D4AF37"/>
-          </g>
-          <path d="M200 130 A70 70 0 0 1 270 200" stroke="#E25A2A" stroke-width="2"/>
-          <path d="M200 90 A110 110 0 0 1 310 200" stroke="#1D1F21" stroke-width="1.2" opacity="0.4"/>
-          <circle cx="200" cy="200" r="26" fill="#1D1F21"/>
-          <circle cx="200" cy="200" r="26" fill="none" stroke="#FFF6E6" stroke-width="1"/>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== ABOUT ===================== -->
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <p class="eyebrow">About</p>
-        <h2>Insight-led, wherever the domain sits</h2>
-        <p style="margin-top:22px;">I've spent my career at the join between business need and technical delivery — eliciting requirements from SMEs, translating them into architectures a dev team can build against, and running the testing and UAT that confirms it actually works.</p>
-        <p>That's carried me through private wealth platforms, a global CRM rebuild for banking and concierge clients, and CX research for blue-chip corporates. The common thread isn't the industry — it's the way I work: structured, systems-first, and comfortable being the translator between technical and non-technical stakeholders.</p>
-        <p>I now carry that into products of my own: Feno, a season diary app for growers, which I researched, specified and ship with Claude as my daily partner. Alongside it I'm studying frontend engineering, so I can work even closer to the code.</p>
-      </div>
-      <dl class="about-facts">
-        <div class="fact"><dt>Current role</dt><dd>Lead Technical Business Analyst, SecuritEase</dd></div>
-        <div class="fact"><dt>Years in tech delivery</dt><dd>2021 – present</dd></div>
-        <div class="fact"><dt>Core toolkit</dt><dd>Jira, Confluence, SQL, Postman, Figma, Miro</dd></div>
-        <div class="fact"><dt>Methodology</dt><dd>Agile / Scrum, 2-week sprints</dd></div>
-        <div class="fact"><dt>Languages</dt><dd>English &amp; Afrikaans</dd></div>
-        <div class="fact"><dt>Currently building</dt><dd>Feno, an app for growers, with Claude</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ===================== WORK / CASE STUDIES ===================== -->
-  <section id="work">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Selected work</p>
-        <h2>Case studies</h2>
-      </div>
-      <div class="cases">
-
-        <div class="case" id="feno">
-          <div class="case-meta">
-            <div class="org">Own product</div>
-            <div class="dates">2026 – Present</div>
-            <div class="role">Product owner</div>
-          </div>
-          <div class="case-body">
-            <h3>Feno: diary, forecasting and export planning for fig and pomegranate growers</h3>
-            <p>Figs and pomegranates have no shared growing recipe in South Africa, so growers lean on chemical sales reps for advice. I interviewed fig growers in Porterville and Piket-Bo-Berg, then wrote the requirements, data model and privacy rules for an app with three modules:</p>
-            <ul>
-              <li><strong>Feno Diary:</strong> growers log their season block by block, offline in the orchard, in English and Afrikaans.</li>
-              <li><strong>Feno Forecasting:</strong> automatic weather and heat units for every farm, and a harvest forecast per block (how much, when and which weeks) with the reasons in plain words.</li>
-              <li><strong>Feno Ops:</strong> the exporter's planning view of farms whose owners chose to share, so buyers and shipping are ready before picking.</li>
-              <li><strong>Feno Design:</strong> a brand library I specified and chose from three directions, with design tokens that the app, the tests and a Figma file all read, 21 growth-stage drawings drawn in code, and contrast checked in both themes on every change.</li>
-            </ul>
-            <p>I own the backlog and roadmap in GitHub, and turn pilot feedback into decisions: a guided install step after growers said they didn't know apps install from a browser, and a "who can see my farm" screen after they asked. Growers tick exactly what their exporter sees.</p>
-            <div class="highlight">Built with Claude as my daily partner: 105 pull requests merged, and 580+ tests plus 28 database rule suites run on every change. Now in pilot with growers and a first exporter.</div>
-            <div class="case-links">
-              <a class="btn btn-ghost btn-sm" href="https://github.com/Inzicht-Analytics/feno-showcase">Product case study →</a>
-              <a class="btn btn-ghost btn-sm" href="https://github.com/Inzicht-Analytics/feno-design">Design system →</a>
-            </div>
-            <div class="case-tags">
-              <span class="tag">Product ownership</span>
-              <span class="tag">Field research</span>
-              <span class="tag">Backlog &amp; roadmap</span>
-              <span class="tag">Forecasting</span>
-              <span class="tag">Privacy by design</span>
-              <span class="tag">Building with AI</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="case" id="prototypes">
-          <div class="case-meta">
-            <div class="org">SecuritEase</div>
-            <div class="dates">2026</div>
-            <div class="role">Lead Technical Business Analyst</div>
-          </div>
-          <div class="case-body">
-            <h3>Admin screens for a commission system</h3>
-            <p>Designed two interactive prototypes for the setup screens of a commission and remuneration system for financial advisors: how revenue, cost and expense classes and types are organised, and how commission policies are built. The people using these screens aren't highly technical, but the rules behind them are strict, so the screens had to be simple to use and still enforce the data rules.</p>
-            <p>Policies start from the rule: choose a class or a single type and give it a rate, or a tiered rate that steps up as an advisor's accrued revenue builds. Every rule has a collapsible developer view showing exactly how it is saved, and the business questions still open are listed on the Help screen instead of being buried.</p>
-            <div class="highlight">Try them yourself. Both are clickable, work on a phone, and use demo data that is saved in your browser only.</div>
-            <div class="case-links">
-              <a class="btn btn-ghost btn-sm" href="prototypes/commission-policy-rules.html">Policies &amp; Rules prototype →</a>
-              <a class="btn btn-ghost btn-sm" href="prototypes/classes-types.html">Classes &amp; Types prototype →</a>
-            </div>
-            <div class="case-tags">
-              <span class="tag">UX design</span>
-              <span class="tag">Interactive prototyping</span>
-              <span class="tag">Data rules &amp; validation</span>
-              <span class="tag">Developer hand-off</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="case">
-          <div class="case-meta">
-            <div class="org">SecuritEase</div>
-            <div class="dates">May 2025 – Present</div>
-            <div class="role">Lead Technical Business Analyst</div>
-          </div>
-          <div class="case-body">
-            <h3>Multijurisdictional private wealth platforms</h3>
-            <p>Leading technical BA for a private wealth delivery workstream for wealth managers in South Africa and New Zealand. I sit between client SMEs and the dev team, turning elicited requirements into technical architectures the Chief Technical Architect and engineers can build against, and I own the full testing lifecycle — API, functional, and UAT — against rigorous financial-services specifications.</p>
-            <p>I also built a complete Gherkin test case and scenario repository for the end-to-end product, now the source of truth for ongoing test automation, and decompose project specs into prioritised Jira backlogs across 2-week Scrum sprints.</p>
-            <div class="highlight">Established and chair a weekly internal Business Analysis Forum — technical mentorship and shared standards across the BA team, not just my own delivery.</div>
-            <div class="case-tags">
-              <span class="tag">Requirements engineering</span>
-              <span class="tag">API &amp; functional testing</span>
-              <span class="tag">UAT orchestration</span>
-              <span class="tag">SQL / PostgreSQL</span>
-              <span class="tag">AWS</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="case">
-          <div class="case-meta">
-            <div class="org">Ten Lifestyle Group</div>
-            <div class="dates">July 2022 – April 2025</div>
-            <div class="role">Technical Business Analyst</div>
-          </div>
-          <div class="case-body">
-            <h3>Ground-up rebuild of a global concierge CRM</h3>
-            <p>Led technical requirements gathering and end-to-end QA for a full rebuild of a bespoke CRM platform used by Visa, HSBC, Coutts and other banking and concierge partners. Ran API and functional testing to confirm new CRM features integrated cleanly with existing backend systems, and managed UAT phases with business SMEs to sign off revenue-saving workflow changes.</p>
-            <p>Worked alongside .NET developers on high-impact features while owning backlog prioritisation and actively managing technical debt, and mentored junior staff — several moved into permanent technical roles as a result.</p>
-            <div class="highlight">Named Employee of the Year in the technical space (2024) for the CRM rebuild's user research, data modelling, and Agile delivery.</div>
-            <div class="case-tags">
-              <span class="tag">CRM rebuild</span>
-              <span class="tag">Data modelling</span>
-              <span class="tag">Gap analysis</span>
-              <span class="tag">Backlog ownership</span>
-              <span class="tag">Mentorship</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="case">
-          <div class="case-meta">
-            <div class="org">DataNoble</div>
-            <div class="dates">March 2021 – June 2022</div>
-            <div class="role">Senior Researcher &amp; Technical Consultant, UX/CX</div>
-          </div>
-          <div class="case-body">
-            <h3>Data-driven CX transformation for blue-chip clients</h3>
-            <p>Used data modelling to surface operational bottlenecks for Altron Group and major South African internet and IoT suppliers, driving organisational change that lifted NPS scores. Facilitated Design Thinking workshops and deep-dive research to resolve complex customer-experience inefficiencies, and partnered directly with C-level executives to set data-driven KPIs and track how business processes evolved against them.</p>
-            <div class="case-tags">
-              <span class="tag">Process mapping</span>
-              <span class="tag">Design Thinking</span>
-              <span class="tag">KPI design</span>
-              <span class="tag">Executive stakeholder management</span>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== IAM SPOTLIGHT ===================== -->
-  <section class="spotlight" id="specialisation">
-    <div class="wrap spotlight-grid">
-      <div>
-        <p class="eyebrow">Specialisation</p>
-        <h2 style="margin-top:10px;color:#FFF6E6;">Identity &amp; Access Management</h2>
-        <p style="margin-top:18px;">A niche within the niche: I design the access architecture that decides who can see and do what. This sits squarely in BA territory — it's requirements engineering applied to security and data governance rather than features.</p>
-      </div>
-      <ul>
-        <li><span class="dot"></span>Mapped complex access control requirements into Azure Active Directory (Entra ID), designing scalable Role-Based Access Control (RBAC) frameworks.</li>
-        <li><span class="dot"></span>Architected and documented granular security specifications defining exact data and functional read/write permissions, enforcing least-privilege principles.</li>
-        <li><span class="dot"></span>Served as Lead IAM Specialist for a startup application, guiding identity architecture from concept through launch.</li>
-        <li><span class="dot"></span>Refined enterprise IAM controls at Ten Lifestyle Group for high-profile banking and concierge clients under strict compliance demands.</li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- ===================== SKILLS ===================== -->
-  <section id="skills">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Toolkit</p>
-        <h2>Skills &amp; technical proficiency</h2>
-      </div>
-      <div class="skills-grid">
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="#1D1F21" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Analysis &amp; strategy</h3>
-          <p>Technical requirements engineering, SDLC, API &amp; functional testing</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="8" stroke="#1D1F21" stroke-width="1.6"/><path d="M12 8v4l3 2" stroke="#1D1F21" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Delivery</h3>
-          <p>Agile, Scrum &amp; Kanban, UAT coordination, Jira / Confluence</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 18V10M12 18V6M20 18v-4" stroke="#1D1F21" stroke-width="1.6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>Data</h3>
-          <p>SQL, PostgreSQL, Tableau, Qlik Sense, advanced Excel</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" stroke="#1D1F21" stroke-width="1.6"/><path d="M4 9h16" stroke="#1D1F21" stroke-width="1.6"/></svg>
-          </div>
-          <h3>Design &amp; mapping</h3>
-          <p>Figma, Miro, Visio, Lucidchart, process mapping</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l3 6 6 1-4.5 4 1 6-5.5-3-5.5 3 1-6L3 10l6-1z" stroke="#1D1F21" stroke-width="1.3" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Security &amp; access</h3>
-          <p>Azure AD / Entra ID, RBAC design, least-privilege architecture</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 12h4l2-7 4 14 2-7h4" stroke="#1D1F21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Integration</h3>
-          <p>REST APIs, Postman, API architecture analysis</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 4l-5 8 5 8M16 4l5 8-5 8" stroke="#1D1F21" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <h3>Building now</h3>
-          <p>Feno, a live pilot app built with Claude; frontend engineering with Scrimba</p>
-        </div>
-
-        <div class="skill-badge">
-          <div class="ring">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z" stroke="#1D1F21" stroke-width="1.6"/><path d="M2 12h20M12 2c2.5 2.7 4 6.3 4 10s-1.5 7.3-4 10c-2.5-2.7-4-6.3-4-10s1.5-7.3 4-10z" stroke="#1D1F21" stroke-width="1.2"/></svg>
-          </div>
-          <h3>Stakeholder management</h3>
-          <p>C-level KPI alignment, SME elicitation, cross-team translation</p>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== LEARNING / CERTIFICATIONS ===================== -->
-  <section class="learning">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Always learning</p>
-        <h2>Recent training</h2>
-      </div>
-      <div class="cert-list">
-        <div class="cert-row"><span class="name">Frontend Engineering Specialisation — Scrimba</span><span class="year">In progress</span></div>
-        <div class="cert-row"><span class="name">AI Essentials and Workflows — Google</span><span class="year">2026</span></div>
-        <div class="cert-row"><span class="name">AI Competency — Mindstone</span><span class="year">2025</span></div>
-        <div class="cert-row"><span class="name">Business Analysis Foundations (IIBA endorsed)</span><span class="year">2023–2024</span></div>
-        <div class="cert-row"><span class="name">Salesforce Career Course — Salesforce Ben</span><span class="year">2023</span></div>
-        <div class="cert-row"><span class="name">API Technical Writing: JSON &amp; XML</span><span class="year">2023</span></div>
-        <div class="cert-row"><span class="name">The Complete SQL Bootcamp — Udemy</span><span class="year">2022</span></div>
-        <div class="cert-row"><span class="name">Product-led Certification — Pendo.io</span><span class="year">2022</span></div>
-        <div class="cert-row"><span class="name">Design Thinking for Innovation — UVA / Coursera</span><span class="year">2022</span></div>
-        <div class="cert-row"><span class="name">Qlik Sense — Analytics Development</span><span class="year">2021</span></div>
-        <div class="cert-row"><span class="name">Introduction to SQL — DataCamp</span><span class="year">2021</span></div>
-        <div class="cert-row"><span class="name">Coding Fundamentals (JavaScript) — Grasshopper</span><span class="year">2020</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ===================== AI ASSISTANT ===================== -->
-  <section class="assistant" id="assistant">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Ask directly</p>
-        <h2>Ask about my experience</h2>
-      </div>
-      <div class="assistant-shell">
-        <div class="assistant-header">
-          <div class="ring">
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="7" stroke="#FFF6E6" stroke-width="1.2"/><circle cx="8" cy="8" r="2" fill="#D4AF37"/></svg>
+      <form id="booking-form" class="flex flex-col gap-gutter-md" novalidate>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div>
+            <label for="booking-name" class="block font-label text-label-md text-light-on-surface mb-1">Your name</label>
+            <input id="booking-name" name="name" type="text" required autocomplete="name" placeholder="Alex Rivera" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface text-body-sm focus:border-light-primary focus:ring-light-primary">
           </div>
           <div>
-            <h3>Inzicht Assistant</h3>
-            <p>Answers grounded in Belinda's real experience — try a question below</p>
+            <label for="booking-email" class="block font-label text-label-md text-light-on-surface mb-1">Work email</label>
+            <input id="booking-email" name="email" type="email" required autocomplete="email" placeholder="alex@company.com" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface text-body-sm focus:border-light-primary focus:ring-light-primary">
           </div>
         </div>
-        <div id="chat-log" role="log" aria-live="polite"></div>
-        <div class="suggestions">
-          <button class="chip" type="button" data-q="What has Belinda built with AI?">Built with AI?</button>
-          <button class="chip" type="button" data-q="What does Belinda do at SecuritEase?">SecuritEase role?</button>
-          <button class="chip" type="button" data-q="What is her IAM experience?">IAM experience?</button>
-          <button class="chip" type="button" data-q="What industries has she worked in?">Which industries?</button>
-          <button class="chip" type="button" data-q="Is she available for remote work?">Remote availability?</button>
+        <div>
+          <label for="booking-option" class="block font-label text-label-md text-light-on-surface mb-1">Option of interest</label>
+          <select id="booking-option" name="option" class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface text-body-sm focus:border-light-primary focus:ring-light-primary">
+            <option value="scope-call">20-Min Scope Call (Not sure yet)</option>
+            <option value="prototype">Option 1: Interactive Rule Prototype (1 Week)</option>
+            <option value="pilot-build">Option 2: 4-Week Zero-to-Pilot Build</option>
+            <option value="care">Optional Post-Launch Care</option>
+          </select>
         </div>
-        <div class="chat-input-row">
-          <input id="chat-input" type="text" placeholder="Ask about her roles, skills, or availability…" aria-label="Ask a question about Belinda's experience">
-          <button id="chat-send" type="button">Send</button>
+        <div>
+          <label for="booking-details" class="block font-label text-label-md text-light-on-surface mb-1">What spreadsheet, workflow, or idea are we untangling?</label>
+          <textarea id="booking-details" name="details" rows="3" required placeholder="e.g., Weekly grower logs or commission rules currently tracked in sheets..." class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface text-body-sm focus:border-light-primary focus:ring-light-primary"></textarea>
         </div>
+        <p id="booking-error" class="hidden font-body text-body-sm text-red-700" role="alert">Please add your name, a valid email and a line about what you want to build.</p>
+        <p class="font-body text-body-sm text-light-outline">This opens an email to Belinda in your mail app, with your answers filled in.</p>
+        <div class="flex items-center justify-end gap-gutter-sm pt-2">
+          <button type="button" id="cancel-booking" class="rounded-DEFAULT border border-light-outline-variant px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Cancel</button>
+          <button type="submit" class="rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-2 font-label text-label-md hover:bg-light-primary">Send Scope Request</button>
+        </div>
+      </form>
+      <div id="booking-confirmation" class="hidden rounded-DEFAULT bg-light-primary-container text-light-on-primary-container p-gutter-md font-body text-body-sm" role="status">
+        Your email app should now be open with your request ready to send. If nothing opened, email <a href="mailto:belinda.innovate@gmail.com" class="underline font-medium">belinda.innovate@gmail.com</a> directly, and attach a sample sheet if you have one.
       </div>
-      <p class="assistant-note">This assistant answers from a fixed set of facts about my career — it doesn't call a live AI model, so it won't speculate or make things up about my experience.</p>
-    </div>
-  </section>
-
-</main>
-
-<!-- ===================== FOOTER / CONTACT ===================== -->
-<footer class="contact" id="contact">
-  <div class="wrap">
-    <div class="contact-grid">
-      <div>
-        <p class="eyebrow" style="color:#D4AF37;">Get in touch</p>
-        <h2>Let's talk about your systems</h2>
-        <p class="lede">Available for remote Technical BA / Product Owner engagements — consulting or full-time — from South Africa, anywhere in the world.</p>
-      </div>
-      <div class="contact-links">
-        <a href="mailto:belinda.innovate@gmail.com">Email — belinda.innovate@gmail.com</a>
-        <a href="https://www.linkedin.com/in/belinda-kennedy-analyst/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/Inzicht-Analytics" target="_blank" rel="noopener">GitHub</a>
-      </div>
-    </div>
-    <div class="foot-bottom">
-      <span>© 2026 Belinda Kennedy — Inzicht Analytics</span>
-      <span>Western Cape, South Africa</span>
     </div>
   </div>
-</footer>
+  <!-- Sample SOW Modal -->
+  <div id="sow-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-light-on-surface/40 p-page-margin" role="dialog" aria-modal="true" aria-labelledby="sow-title">
+    <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg max-w-xl w-full p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div>
+          <span class="font-mono text-mono-xs text-light-primary uppercase tracking-wider">Sample Statement of Work</span>
+          <h3 id="sow-title" class="font-headline text-headline-md text-light-on-surface mt-1">4-Week Zero-to-Pilot Build Scope</h3>
+        </div>
+        <button type="button" id="close-sow" class="font-mono text-mono-sm text-light-outline hover:text-light-on-surface px-2 py-1" aria-label="Close modal">✕</button>
+      </div>
+      <div class="space-y-3 font-body text-body-sm text-light-on-surface-variant border-t border-light-outline-variant pt-3">
+        <p><strong class="text-light-on-surface">Deliverables:</strong> Business rule &amp; data model spec, full-stack web app, database with Row-Level Security (up to 3 roles), automated unit &amp; browser tests, live deployment &amp; monitoring, and 100% GitHub &amp; IP handover.</p>
+        <p><strong class="text-light-on-surface">Out of Scope (28-Day Focus):</strong> Native App Store submissions, multi-system legacy migrations beyond one clean CSV import, or unscheduled third-party integrations.</p>
+        <p><strong class="text-light-on-surface">Payment &amp; Cadence:</strong> 50% at kickoff, 50% at Week 4 pilot launch, with weekly Friday demos.</p>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button type="button" id="done-sow" class="rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-2 font-label text-label-md">Close</button>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var CONTACT_EMAIL = 'belinda.innovate@gmail.com';
 
-<script>
-(function () {
-  // ---- Constrained, pre-scripted assistant. No live API key, no external calls. ----
-  // Grounded strictly in Belinda's real CV facts so it cannot misrepresent her experience.
-  var FACTS = {
-    intro: "I'm Belinda Kennedy, a Technical Business Analyst and Product Owner currently leading BA work at SecuritEase. Ask me about Feno, the app I built with AI, a specific role, my IAM work, my skills, or availability.",
-    securitease: "At SecuritEase (May 2025–present) I'm Lead Technical Business Analyst on multijurisdictional private wealth platforms for wealth managers in South Africa and New Zealand. I run requirements elicitation, own the API/functional/UAT testing lifecycle, built the team's Gherkin test repository, and chair a weekly internal BA Forum for mentorship and shared standards.",
-    tenlifestyle: "At Ten Lifestyle Group (2022–2025) I was Technical BA on a ground-up rebuild of a global CRM platform serving Visa, HSBC, Coutts and other banking/concierge clients — leading requirements gathering, QA, and UAT, and managing the backlog alongside the .NET dev team. I was named Employee of the Year in the technical space in 2024.",
-    datanoble: "At DataNoble (2021–2022) I was Senior Researcher & Technical Consultant on UX/CX, using data modelling and Design Thinking workshops to solve CX inefficiencies for Altron Group and major SA internet/IoT suppliers, working directly with C-level stakeholders on KPI design.",
-    iam: "I specialise in Identity & Access Management — mapping access requirements into Azure AD (Entra ID), designing RBAC frameworks, and writing least-privilege security specifications. I was Lead IAM Specialist for a startup app from concept to launch, and refined IAM controls at Ten Lifestyle Group for banking-grade compliance.",
-    feno: "Belinda owns Feno, a season diary app for fig and pomegranate growers in the Western Cape, now in pilot with growers and a first exporter. She interviewed growers, wrote the requirements and privacy rules, runs the backlog in GitHub, and ships it with Claude as her daily partner: 122 pull requests merged and 940+ automated tests so far, and a brand library of her own design with design tokens, drawings of every growth stage and a Figma mirror (github.com/Inzicht-Analytics/feno-design). It has three modules: Feno Diary for growers' season records, Feno Forecasting for weather, heat units and a harvest forecast per block, and Feno Ops for exporters planning ahead of the harvest. The case study is at github.com/Inzicht-Analytics/feno-showcase.",
-    industries: "So far: fintech and private wealth management (SecuritEase), banking and global concierge services (Ten Lifestyle Group), and CX/IoT consulting (DataNoble). I'm domain-agnostic by design — the constant is the way I work, not the industry.",
-    skills: "Core toolkit: Jira, Confluence, SQL/PostgreSQL, Postman, Figma, Miro, REST APIs, Agile/Scrum. I use Claude every day, with 10 custom skills I designed and connectors to Vercel, Supabase, Sentry and Amplitude, and I'm studying frontend engineering through Scrimba.",
-    availability: "Belinda is based in Western Cape, South Africa, and open to remote Technical BA / Product Owner engagements globally, as well as consulting work through Inzicht Analytics. Best way to reach her is via the contact links below.",
-    fallback: "I can only answer from Belinda's actual career facts, so I don't have a scripted answer for that one — try asking about a specific role (SecuritEase, Ten Lifestyle Group, DataNoble), her IAM work, her skills, or her availability. Or reach her directly using the contact links below."
-  };
+      /* ---------- Currency toggle ---------- */
+      var btnUsd = document.getElementById('btn-usd');
+      var btnZar = document.getElementById('btn-zar');
+      var priceCare = document.getElementById('price-care');
+      var ON = 'rounded-full px-gutter-md py-1.5 font-mono text-mono-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change';
+      var OFF = 'rounded-full px-gutter-md py-1.5 font-mono text-mono-xs text-light-on-surface-variant hover:text-light-on-surface border border-transparent transition-colors duration-state-change';
+      function setCurrency(currency) {
+        var isUsd = currency === 'USD';
+        btnUsd.setAttribute('aria-pressed', String(isUsd));
+        btnZar.setAttribute('aria-pressed', String(!isUsd));
+        btnUsd.className = isUsd ? ON : OFF;
+        btnZar.className = isUsd ? OFF : ON;
+        priceCare.textContent = isUsd ? '$1,500/mo' : 'R22,000/mo';
+      }
+      btnUsd.addEventListener('click', function () { setCurrency('USD'); });
+      btnZar.addEventListener('click', function () { setCurrency('ZAR'); });
 
-  var PATTERNS = [
-    { re: /feno|forecast|fig|pomegranate|grower|farm|claude|\bai\b|automat|built|build|side project|own product/i, key: 'feno' },
-    { re: /securitease|wealth|new zealand/i, key: 'securitease' },
-    { re: /ten lifestyle|visa|hsbc|coutts|crm/i, key: 'tenlifestyle' },
-    { re: /datanoble|altron|cx|ux|nps/i, key: 'datanoble' },
-    { re: /iam|identity|access|rbac|entra|azure ad/i, key: 'iam' },
-    { re: /industr|domain|sector/i, key: 'industries' },
-    { re: /skill|toolkit|technolog|stack/i, key: 'skills' },
-    { re: /available|remote|hire|contact|rate/i, key: 'availability' }
-  ];
+      /* ---------- Modals ---------- */
+      var lastTrigger = null;
+      function openModal(modal, focusEl) {
+        lastTrigger = document.activeElement;
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+        (focusEl || modal.querySelector('button, input, select, textarea')).focus();
+      }
+      function closeModal(modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+        document.body.style.overflow = '';
+        if (lastTrigger) lastTrigger.focus();
+      }
 
-  var log = document.getElementById('chat-log');
-  var input = document.getElementById('chat-input');
-  var sendBtn = document.getElementById('chat-send');
+      var bookingModal = document.getElementById('booking-modal');
+      var bookingSelect = document.getElementById('booking-option');
+      var bookingForm = document.getElementById('booking-form');
+      var bookingConfirm = document.getElementById('booking-confirmation');
+      var bookingError = document.getElementById('booking-error');
+      document.querySelectorAll('[data-open-booking]').forEach(function (el) {
+        el.addEventListener('click', function () {
+          var preset = el.getAttribute('data-open-booking');
+          if (preset) bookingSelect.value = preset;
+          bookingForm.classList.remove('hidden');
+          bookingConfirm.classList.add('hidden');
+          bookingError.classList.add('hidden');
+          openModal(bookingModal, document.getElementById('booking-name'));
+        });
+      });
+      document.getElementById('close-booking').addEventListener('click', function () { closeModal(bookingModal); });
+      document.getElementById('cancel-booking').addEventListener('click', function () { closeModal(bookingModal); });
+      bookingForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!bookingForm.checkValidity()) {
+          bookingError.classList.remove('hidden');
+          var bad = bookingForm.querySelector(':invalid');
+          if (bad) bad.focus();
+          return;
+        }
+        var f = bookingForm.elements;
+        var option = bookingSelect.options[bookingSelect.selectedIndex].text;
+        var subject = 'Scope request: ' + option;
+        var body = 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() +
+          '\nOption: ' + option + '\n\nWhat we are untangling:\n' + f.details.value.trim() + '\n';
+        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        bookingForm.classList.add('hidden');
+        bookingError.classList.add('hidden');
+        bookingConfirm.classList.remove('hidden');
+      });
 
-  function addMsg(text, cls) {
-    var div = document.createElement('div');
-    div.className = 'msg ' + cls;
-    div.textContent = text;
-    log.appendChild(div);
-    log.scrollTop = log.scrollHeight;
-  }
+      var sowModal = document.getElementById('sow-modal');
+      document.getElementById('open-sow-btn').addEventListener('click', function () { openModal(sowModal); });
+      document.getElementById('close-sow').addEventListener('click', function () { closeModal(sowModal); });
+      document.getElementById('done-sow').addEventListener('click', function () { closeModal(sowModal); });
 
-  function answer(question) {
-    for (var i = 0; i < PATTERNS.length; i++) {
-      if (PATTERNS[i].re.test(question)) return FACTS[PATTERNS[i].key];
-    }
-    return FACTS.fallback;
-  }
+      [bookingModal, sowModal].forEach(function (modal) {
+        modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(modal); });
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        [bookingModal, sowModal].forEach(function (modal) {
+          if (!modal.classList.contains('hidden')) closeModal(modal);
+        });
+      });
 
-  function ask(text) {
-    if (!text || !text.trim()) return;
-    addMsg(text, 'user');
-    setTimeout(function () { addMsg(answer(text), 'bot'); }, 220);
-    input.value = '';
-  }
+      /* ---------- Ask about my background (scripted, no live AI) ---------- */
+      var FACTS = {
+        intro: "Hi, I'm Belinda. Ask me about Feno and my other builds, how an engagement works, a specific role, my IAM work, or availability.",
+        feno: "Feno is my own product: a season diary, harvest forecasting and export planning app for fig and pomegranate growers in the Western Cape, now in pilot with growers and a first exporter. I interviewed growers, wrote the requirements and privacy rules, run the backlog in GitHub, and ship it with Claude as my daily partner: 122 pull requests merged and 900+ automated tests so far. The case study is at github.com/Inzicht-Analytics/feno-showcase. I've also built DevPilot (a supervised AI build workflow with policy gates) and My Career Journey (an explainable job-fit tracker).",
+        engagement: "There are two fixed-fee options. A 1-week Interactive Rule Prototype validates your workflow before you commit. The 4-Week Zero-to-Pilot Build gives you a tested web app with logins, privacy rules and monitoring, with a Friday checkpoint every week and 100% code and IP ownership. Optional post-launch care is $1,500 (R22,000) a month. The easiest start is a 20-minute scope call.",
+        securitease: "At SecuritEase (May 2025 to now) I'm Lead Technical Business Analyst on private wealth platforms for wealth managers in South Africa and New Zealand. I run requirements, own API, functional and UAT testing, built the team's Gherkin test repository, and chair a weekly internal BA forum.",
+        tenlifestyle: "At Ten Lifestyle Group (2022 to 2025) I was Technical BA on a ground-up rebuild of a global concierge CRM serving Visa, HSBC, Coutts and other banking partners: requirements, QA, UAT and the backlog alongside the .NET team. I was named Employee of the Year in the technical space in 2024.",
+        datanoble: "At DataNoble (2021 to 2022) I was Senior Researcher and Technical Consultant on UX/CX, using data modelling and Design Thinking workshops to fix CX inefficiencies for Altron Group and major South African internet and IoT suppliers, working with C-level stakeholders on KPIs.",
+        iam: "I specialise in Identity and Access Management: mapping access requirements into Azure AD (Entra ID), designing RBAC frameworks and least-privilege permission specs, and database row-level security in my own builds. I was Lead IAM Specialist for a startup app from concept to launch.",
+        industries: "So far: fintech and private wealth (SecuritEase), banking and global concierge services (Ten Lifestyle Group), CX and IoT consulting (DataNoble), and agritech with Feno. The constant is the way I work, not the industry.",
+        skills: "Requirements and business rules, API and UAT testing, SQL and PostgreSQL, Supabase with row-level security, React and TypeScript, Jira, Confluence, Figma and Miro. I use Claude every day with custom skills and connectors to Vercel, Supabase, Sentry and Amplitude.",
+        availability: "I'm based in the Western Cape, South Africa, and work remotely with teams anywhere. I take on fixed-scope prototype and pilot builds, and fractional product work. Book a 20-minute scope call or email belinda.innovate@gmail.com.",
+        fallback: "I only answer from facts about my actual work, so I don't have an answer for that one. Try asking about Feno, how engagements work, a role (SecuritEase, Ten Lifestyle Group, DataNoble), IAM, or availability. Or book a scope call."
+      };
+      var PATTERNS = [
+        { re: /engag|sprint|4.week|four.week|prototype|pilot build|price|pricing|cost|fee|rate|care|sow|statement of work/i, key: 'engagement' },
+        { re: /feno|forecast|fig|pomegranate|grower|farm|claude|\bai\b|automat|built|build|devpilot|career journey|own product/i, key: 'feno' },
+        { re: /securitease|wealth|new zealand/i, key: 'securitease' },
+        { re: /ten lifestyle|visa|hsbc|coutts|crm/i, key: 'tenlifestyle' },
+        { re: /datanoble|altron|\bcx\b|\bux\b|nps/i, key: 'datanoble' },
+        { re: /\biam\b|identity|access|rbac|entra|azure ad|security/i, key: 'iam' },
+        { re: /industr|domain|sector/i, key: 'industries' },
+        { re: /skill|toolkit|technolog|stack/i, key: 'skills' },
+        { re: /available|availability|remote|hire|contact|book|call/i, key: 'availability' }
+      ];
+      var log = document.getElementById('chat-log');
+      var input = document.getElementById('chat-input');
+      function addMsg(text, who) {
+        var div = document.createElement('div');
+        div.className = who === 'user'
+          ? 'self-end max-w-[85%] rounded-lg bg-light-secondary text-light-on-secondary px-gutter-md py-2 font-body text-body-sm'
+          : 'self-start max-w-[85%] rounded-lg bg-light-primary-container text-light-on-surface px-gutter-md py-2 font-body text-body-sm';
+        div.textContent = text;
+        log.appendChild(div);
+        log.scrollTop = log.scrollHeight;
+      }
+      function answer(q) {
+        for (var i = 0; i < PATTERNS.length; i++) {
+          if (PATTERNS[i].re.test(q)) return FACTS[PATTERNS[i].key];
+        }
+        return FACTS.fallback;
+      }
+      function ask(q) {
+        q = (q || '').trim();
+        if (!q) return;
+        addMsg(q, 'user');
+        setTimeout(function () { addMsg(answer(q), 'bot'); }, 220);
+        input.value = '';
+      }
+      document.getElementById('chat-form').addEventListener('submit', function (e) { e.preventDefault(); ask(input.value); });
+      document.querySelectorAll('.chip').forEach(function (chip) {
+        chip.addEventListener('click', function () { ask(chip.getAttribute('data-q')); });
+      });
+      addMsg(FACTS.intro, 'bot');
+    })();
+  </script>
 
-  sendBtn.addEventListener('click', function () { ask(input.value); });
-  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') ask(input.value); });
-  document.querySelectorAll('.chip').forEach(function (chip) {
-    chip.addEventListener('click', function () { ask(chip.getAttribute('data-q')); });
-  });
 
-  addMsg(FACTS.intro, 'bot');
-})();
-</script>
-
-</body>
-</html>
+</body></html>
