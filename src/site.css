@@ -6,3 +6,10 @@
   .measure-editorial { max-width: 780px; }
   .measure-wide { max-width: 980px; }
 }
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid #0F766E;
+    outline-offset: 2px;
+  }
+}

@@ -2,7 +2,7 @@
 
 The public site for Inzicht Analytics, served by GitHub Pages from the `main` branch at https://inzicht-analytics.github.io/.
 
-It is a static site: `index.html`, the compiled stylesheet `assets/site.css`, images in `assets/img/`, and the interactive prototypes in `prototypes/`. GitHub Pages serves these files as they are, with no build on deploy.
+It is a static site: `index.html`, the compiled stylesheet `assets/site.css` and images in `assets/img/`. GitHub Pages serves these files as they are, with no build on deploy.
 
 ## Changing the page
 
