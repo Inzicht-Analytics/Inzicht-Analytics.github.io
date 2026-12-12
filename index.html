@@ -357,14 +357,6 @@
                 Clear scope, fixed fee, and 100% code &amp; IP ownership from day one.
               </p>
             </div>
-            <div class="inline-flex items-center rounded-full bg-light-surface-container-low border border-light-outline-variant p-1 self-start md:self-auto" role="group" aria-label="Select currency">
-              <button type="button" id="btn-usd" aria-pressed="true" class="rounded-full px-gutter-md py-1.5 font-mono text-mono-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change">
-                USD ($)
-              </button>
-              <button type="button" id="btn-zar" aria-pressed="false" class="rounded-full px-gutter-md py-1.5 font-mono text-mono-xs text-light-on-surface-variant hover:text-light-on-surface border border-transparent transition-colors duration-state-change">
-                ZAR (R)
-              </button>
-            </div>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
             <!-- Option 1 -->
@@ -461,8 +453,7 @@
           <div class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
             <p class="font-body text-body-sm text-light-on-surface-variant">
               <span class="font-mono text-mono-xs text-light-on-surface uppercase tracking-wider mr-2">Optional Post-Launch Care:</span>
-              <span id="price-care" class="font-semibold text-light-on-surface tabular-nums">$1,500/mo</span>
-              <span>for ongoing tweaks and support—pause or cancel anytime.</span>
+              <span>A monthly retainer for ongoing tweaks and support—pause or cancel anytime.</span>
             </p>
             <button type="button" data-open-booking="care" class="font-label text-label-md text-light-primary hover:underline self-start sm:self-auto shrink-0">
               Ask about care →
@@ -672,23 +663,6 @@
     (function () {
       var CONTACT_EMAIL = 'belinda.innovate@gmail.com';
 
-      /* ---------- Currency toggle ---------- */
-      var btnUsd = document.getElementById('btn-usd');
-      var btnZar = document.getElementById('btn-zar');
-      var priceCare = document.getElementById('price-care');
-      var ON = 'rounded-full px-gutter-md py-1.5 font-mono text-mono-xs bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant transition-colors duration-state-change';
-      var OFF = 'rounded-full px-gutter-md py-1.5 font-mono text-mono-xs text-light-on-surface-variant hover:text-light-on-surface border border-transparent transition-colors duration-state-change';
-      function setCurrency(currency) {
-        var isUsd = currency === 'USD';
-        btnUsd.setAttribute('aria-pressed', String(isUsd));
-        btnZar.setAttribute('aria-pressed', String(!isUsd));
-        btnUsd.className = isUsd ? ON : OFF;
-        btnZar.className = isUsd ? OFF : ON;
-        priceCare.textContent = isUsd ? '$1,500/mo' : 'R22,000/mo';
-      }
-      btnUsd.addEventListener('click', function () { setCurrency('USD'); });
-      btnZar.addEventListener('click', function () { setCurrency('ZAR'); });
-
       /* ---------- Modals ---------- */
       var lastTrigger = null;
       function openModal(modal, focusEl) {
@@ -760,7 +734,7 @@
       var FACTS = {
         intro: "Hi, I'm Belinda. Ask me about Feno and my other builds, how an engagement works, a specific role, my IAM work, or availability.",
         feno: "Feno is my own product: a season diary, harvest forecasting and export planning app for fig and pomegranate growers in the Western Cape, now in pilot with growers and a first exporter. I interviewed growers, wrote the requirements and privacy rules, run the backlog in GitHub, and ship it with Claude as my daily partner: 122 pull requests merged and 900+ automated tests so far. The case study is at github.com/Inzicht-Analytics/feno-showcase. I've also built DevPilot (a supervised AI build workflow with policy gates) and My Career Journey (an explainable job-fit tracker).",
-        engagement: "There are two fixed-fee options. A 1-week Interactive Rule Prototype validates your workflow before you commit. The 4-Week Zero-to-Pilot Build gives you a tested web app with logins, privacy rules and monitoring, with a Friday checkpoint every week and 100% code and IP ownership. Optional post-launch care is $1,500 (R22,000) a month. The easiest start is a 20-minute scope call.",
+        engagement: "There are two fixed-fee options. A 1-week Interactive Rule Prototype validates your workflow before you commit. The 4-Week Zero-to-Pilot Build gives you a tested web app with logins, privacy rules and monitoring, with a Friday checkpoint every week and 100% code and IP ownership. Optional post-launch care is a monthly retainer for ongoing tweaks and support, which you can pause or cancel anytime. The easiest start is a 20-minute scope call.",
         securitease: "At SecuritEase (May 2025 to now) I'm Lead Technical Business Analyst on private wealth platforms for wealth managers in South Africa and New Zealand. I run requirements, own API, functional and UAT testing, built the team's Gherkin test repository, and chair a weekly internal BA forum.",
         tenlifestyle: "At Ten Lifestyle Group (2022 to 2025) I was Technical BA on a ground-up rebuild of a global concierge CRM serving Visa, HSBC, Coutts and other banking partners: requirements, QA, UAT and the backlog alongside the .NET team. I was named Employee of the Year in the technical space in 2024.",
         datanoble: "At DataNoble (2021 to 2022) I was Senior Researcher and Technical Consultant on UX/CX, using data modelling and Design Thinking workshops to fix CX inefficiencies for Altron Group and major South African internet and IoT suppliers, working with C-level stakeholders on KPIs.",
