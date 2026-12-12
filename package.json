@@ -1,0 +1,14 @@
+{
+  "name": "inzicht-analytics-site",
+  "private": true,
+  "description": "Inzicht Analytics portfolio. Static site served by GitHub Pages; only the CSS needs building.",
+  "scripts": {
+    "build": "tailwindcss -c tailwind.config.js -i src/site.css -o assets/site.css --minify",
+    "watch": "tailwindcss -c tailwind.config.js -i src/site.css -o assets/site.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/container-queries": "^0.1.1",
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.19"
+  }
+}

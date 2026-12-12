@@ -1,0 +1,8 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .measure-editorial { max-width: 780px; }
+  .measure-wide { max-width: 980px; }
+}
