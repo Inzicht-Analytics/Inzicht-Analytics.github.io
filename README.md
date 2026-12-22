@@ -17,4 +17,4 @@ Design tokens (colours, type scale, spacing) live in `tailwind.config.js`.
 
 ## Booking form
 
-The scope-call form opens the visitor's email app with their answers filled in, addressed to the email in `CONTACT_EMAIL` near the bottom of `index.html`. Nothing is stored or sent by the site itself.
+The scope-call form posts to the n8n workflow "Inzicht: enquiry capture" at `ENQUIRY_URL` near the bottom of `index.html`. The workflow stores the enquiry in the n8n table "Inzicht enquiries", emails Belinda and drafts a reply. If the form cannot be sent, it opens the visitor's email app with their answers filled in, addressed to `CONTACT_EMAIL`. The hidden `website` field is a trap for bots.

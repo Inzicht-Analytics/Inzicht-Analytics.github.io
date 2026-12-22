@@ -647,15 +647,21 @@
           <label for="booking-details" class="block font-label text-label-md text-light-on-surface mb-1">What spreadsheet, workflow, or idea are we untangling?</label>
           <textarea id="booking-details" name="details" rows="3" required placeholder="e.g., Weekly grower logs or commission rules currently tracked in sheets..." class="w-full rounded-DEFAULT border-light-outline-variant bg-light-surface text-body-sm focus:border-light-primary focus:ring-light-primary"></textarea>
         </div>
+        <!-- Trap for bots: people never see it. Anything typed here means the enquiry is refused. -->
+        <div aria-hidden="true" style="position:absolute;left:-9999px">
+          <label for="booking-website">Leave this empty</label>
+          <input id="booking-website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
         <p id="booking-error" class="hidden font-body text-body-sm text-red-700" role="alert">Please add your name, a valid email and a line about what you want to build.</p>
-        <p class="font-body text-body-sm text-light-outline">This opens an email to Belinda in your mail app, with your answers filled in.</p>
+        <p class="font-body text-body-sm text-light-outline">Your answers go to Belinda and are stored so you can get a reply. Email any time to have them deleted.</p>
         <div class="flex items-center justify-end gap-gutter-sm pt-2">
           <button type="button" id="cancel-booking" class="rounded-DEFAULT border border-light-outline-variant px-gutter-md py-2 font-label text-label-md text-light-on-surface hover:bg-light-surface-container-low">Cancel</button>
-          <button type="submit" class="rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-2 font-label text-label-md hover:bg-light-primary">Send Scope Request</button>
+          <button type="submit" id="submit-booking" class="rounded-DEFAULT bg-light-secondary text-light-on-secondary px-gutter-lg py-2 font-label text-label-md hover:bg-light-primary">Send Scope Request</button>
         </div>
       </form>
       <div id="booking-confirmation" class="hidden rounded-DEFAULT bg-light-primary-container text-light-on-primary-container p-gutter-md font-body text-body-sm" role="status">
-        Your email app should now be open with your request ready to send. If nothing opened, email <a href="mailto:belinda.innovate@gmail.com" class="underline font-medium">belinda.innovate@gmail.com</a> directly, and attach a sample sheet if you have one.
+        <p id="booking-sent">Thank you. Your request has reached Belinda. You will get a reply by email.</p>
+        <p id="booking-fallback" class="hidden">The form could not send your request, so your email app should now be open with your request ready to send. If nothing opened, email <a href="mailto:belinda.innovate@gmail.com" class="underline font-medium">belinda.innovate@gmail.com</a> directly, and attach a sample sheet if you have one.</p>
       </div>
     </div>
   </div>
@@ -682,6 +688,8 @@
   <script>
     (function () {
       var CONTACT_EMAIL = 'belinda.innovate@gmail.com';
+      // The n8n workflow "Inzicht: enquiry capture" listens here
+      var ENQUIRY_URL = 'https://inzicht.app.n8n.cloud/webhook/inzicht-enquiry';
 
       /* ---------- Modals ---------- */
       var lastTrigger = null;
@@ -704,6 +712,7 @@
       var bookingForm = document.getElementById('booking-form');
       var bookingConfirm = document.getElementById('booking-confirmation');
       var bookingError = document.getElementById('booking-error');
+      var bookingSubmit = document.getElementById('submit-booking');
       document.querySelectorAll('[data-open-booking]').forEach(function (el) {
         el.addEventListener('click', function () {
           var preset = el.getAttribute('data-open-booking');
@@ -729,10 +738,26 @@
         var subject = 'Scope request: ' + option;
         var body = 'Name: ' + f.name.value.trim() + '\nEmail: ' + f.email.value.trim() +
           '\nOption: ' + option + '\n\nWhat we are untangling:\n' + f.details.value.trim() + '\n';
-        window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-        bookingForm.classList.add('hidden');
-        bookingError.classList.add('hidden');
-        bookingConfirm.classList.remove('hidden');
+        function finish(sent) {
+          document.getElementById('booking-sent').classList.toggle('hidden', !sent);
+          document.getElementById('booking-fallback').classList.toggle('hidden', sent);
+          bookingForm.classList.add('hidden');
+          bookingError.classList.add('hidden');
+          bookingConfirm.classList.remove('hidden');
+          bookingSubmit.disabled = false;
+          bookingSubmit.textContent = 'Send Scope Request';
+          if (sent) bookingForm.reset();
+          // If the form could not be sent, open the visitor's email app instead, as before
+          else window.location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        }
+
+        bookingSubmit.disabled = true;
+        bookingSubmit.textContent = 'Sending…';
+        var stop = new AbortController();
+        var timer = setTimeout(function () { stop.abort(); }, 10000);
+        fetch(ENQUIRY_URL, { method: 'POST', body: new URLSearchParams(new FormData(bookingForm)), signal: stop.signal })
+          .then(function (res) { return res.ok; }, function () { return false; })
+          .then(function (sent) { clearTimeout(timer); finish(sent); });
       });
 
       var sowModal = document.getElementById('sow-modal');
