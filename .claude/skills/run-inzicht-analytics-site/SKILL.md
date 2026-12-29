@@ -36,11 +36,16 @@ errors
 EOF
 ```
 
-The booking form (an empty submit shows the error, a full one the confirmation) and the scripted chat:
+The booking form (an empty submit shows the error, a full one the confirmation) and the scripted chat.
+
+**The form is live, also from localhost.** A full submit posts to the real enquiry workflow, which stores the enquiry,
+emails Belinda and drafts a reply. Always replace `fetch` first, as the `eval` on the second line does. A `nav` or
+`size` loads the page afresh and drops the stub, so repeat that line after either one.
 
 ```bash
 node .claude/skills/run-inzicht-analytics-site/driver.cjs <<'EOF'
 nav /
+eval window.fetch = () => Promise.resolve(new Response('', { status: 200 })); 'fetch stubbed'
 click [data-open-booking="pilot-build"]
 wait-for #booking-modal
 click #booking-form button[type="submit"]
@@ -50,8 +55,8 @@ fill #booking-email | alex@company.com
 fill #booking-details | Weekly grower logs currently tracked in sheets
 ss booking-filled view
 click #booking-form button[type="submit"]
-wait-for #booking-confirmation
-text #booking-confirmation
+wait-for #booking-sent
+text #booking-sent
 press Escape
 fill #chat-input | What is your IAM experience?
 press Enter
@@ -84,8 +89,10 @@ Open `index.html` in a browser, or `npm run watch` while editing classes.
 
 ## Gotchas
 
-- **The booking form sends nothing.** Submit sets `window.location.href` to a `mailto:` link; headless Chromium
-  ignores it, so the proof is the confirmation text, not an email. The address is `CONTACT_EMAIL` in `index.html`.
+- **The booking form sends real enquiries** to `ENQUIRY_URL` in `index.html` (an n8n webhook). Stub `fetch` before any
+  full submit (see above). With the stub, the proof is the text in `#booking-sent`.
+- **To see the failed-send path**, stub with `{ status: 500 }`: the page shows `#booking-fallback` and opens a
+  `mailto:` link to `CONTACT_EMAIL`, which headless Chromium ignores. The page gives up on a send after 10 seconds.
 - **The booking error stays on screen after the fields are filled**, until the next submit (see
   `booking-filled.png`). That is the page's behaviour, not a driver fault.
 - **The chat is scripted** (`FACTS` and `PATTERNS` in `index.html`) and answers after a 220 ms timer: read the log
